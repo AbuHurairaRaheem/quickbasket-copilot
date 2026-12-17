@@ -2,7 +2,6 @@
 
 import json
 from pathlib import Path
-from typing import Any
 
 import pytest
 
@@ -26,7 +25,7 @@ def test_R1a_normalize_variants(text: str) -> None:
     assert normalize_order_id(text) == "QB-1001"
 
 
-@pytest.mark.parametrize("text", ["", "where is QB-1001", "AB-1001", "QB-１００１", "QB-10010", "QB--1001", "QB-10x1", "QB-100", "QB-1001!", "QB-1001\nother"])
+@pytest.mark.parametrize("text", ["", "where is QB-1001", "AB-1001", "QB-１００１", "QB-10010", "QB--1001", "QB-10x1", "QB-100", "QB-1001!", "QB-1001\nother", "QB\n1001"])
 def test_R1b_reject_non_order_text(text: str) -> None:
     assert normalize_order_id(text) is None
 
@@ -189,15 +188,21 @@ def test_R11c_guide_expired_orders(store: Store, order_id: str, sku: str) -> Non
     assert store.check_refund(order_id, sku, "damaged")["eligible"] is False
 
 
-@pytest.mark.parametrize("delivered_on", [None, "bad-date", "2026-12-22"])
+@pytest.mark.parametrize("delivered_on", [None, "bad-date", "2026-12-22", "absent"])
 def test_R11d_untrustworthy_delivery_date_refused(tmp_path: Path, delivered_on: str | None) -> None:
     folder = copied_data(tmp_path)
     path = folder / "orders.json"
     orders = json.loads(path.read_text())
-    orders[2]["delivered_on"] = delivered_on
+    if delivered_on == "absent":
+        orders[2].pop("delivered_on")
+    else:
+        orders[2]["delivered_on"] = delivered_on
     path.write_text(json.dumps(orders), encoding="utf-8")
-    result = Store(folder).check_refund("QB-1003", "E-401", "damaged")
+    store = Store(folder)
+    result = store.check_refund("QB-1003", "E-401", "damaged")
     assert result["eligible"] is False and result["amount"] == 0
+    assert store.issue_refund("QB-1003", "E-401", "damaged")["ok"] is False
+    assert store.list_refunds() == []
 
 
 def test_R12a_refund_line_amount_excludes_delivery(store: Store) -> None:
