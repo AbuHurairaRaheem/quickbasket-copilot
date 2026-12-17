@@ -5,7 +5,7 @@ Repository: https://github.com/AbuHurairaRaheem/quickbasket-copilot
 Environment: Python 3.13, pip, local `.venv`. Store date: 2026-12-21, independently of the computer's date.
 
 Only check a box after its result is observed. Student-only checks need the student's confirmation; AI work does not substitute for them.
-Current stage: setup preparation on `setup/project`. Part 2 status has been requested from the student. No application code yet.
+Current stage: Feature 1 implementation ready for review on `feature/01-store-tools`, based on `setup/project`. Full AI setup and independent student checkpoints remain pending. Student explicitly requested starting Feature 1 on 2026-12-17; this is recorded as a deviation from the normal setup-merge-first order, not a completed setup review.
 
 ## Part 0: Start here (pages 1-2)
 
@@ -107,8 +107,9 @@ Apply this complete loop separately to each feature, in order. Start a feature o
 ### Feature 1: Store tools and privacy
 
 - [ ] Complete all ten loop steps on `feature/01-store-tools`, specs in `specs/01-store-tools/`.
-- [ ] Cover R1-R18 in `store.py` and `mask_pii` in `safety.py`; no model calls in store logic.
-- [ ] At least 18 store tests, including day 7/8, fresh day 1/2, refusal numbering and the QB-1018 note.
+- [x] Cover R1-R18 in `store.py` and `mask_pii` in `safety.py`; no model calls in store logic.
+- [x] At least 18 store tests: 152 passing store/privacy cases, including day 7/8, fresh day 1/2, refusal numbering, QB-1018 note and all category/reason combinations. Seven additional date/data prerequisite cases pass.
+- [x] Commit spec and plan/tasks before tests/code; commit failing tests before implementation and regression fixes; run all six guide examples as AI-assisted demonstrations.
 - [ ] Student manually checks all six guide calls: normalized QB-1001, sanitized QB-1018, QB-1003 eligible, QB-1004 too late, QB-1002 fresh too late, and phone masking.
 - [ ] PR merged; main tests pass; answer sheet updated.
 
@@ -168,5 +169,8 @@ Only after Features 1-3 are merged. Each selected bonus has its own branch, spec
 - 2026-12-17: `.venv` created successfully; Python 3.13.7; isolated interpreter confirmed. Sandbox temporary-file permissions initially blocked ensurepip; approved environment creation succeeded.
 - 2026-12-17: student requested a separately filled answer sheet. `ANSWER-SHEET.md` contains clearly labeled AI-assisted conceptual drafts and actual observed preparation evidence; personal/manual/lead results stay pending. This does not mark No AI checkpoints completed.
 - Supplied DOCX has Parts A-F; guide says A-G. Ask the lead about the missing Part G.
+- 2026-12-17: student explicitly requested Feature 1 now. Created feature/01-store-tools from the preserved setup planning branch; independent setup/spec reviews and lead approval are still unconfirmed.
+- 2026-12-17: installed pytest/python-dotenv only in .venv, froze exact Feature 1 dependency versions. Full LangChain/model setup remains separate pending work.
+- 2026-12-17: Feature 1 final checks: 159 tests pass, pip check clean, six guide examples match and supplied data/contracts/templates are unchanged. Evidence is in specs/01-store-tools/verification.md.
 - Pending: student's Part 2 status, AGENTS review, setup-plan OK, privately configured Gemini key/model/limit, answer sheet sharing and lead-specific deadline/form.
 - Do not enter invented API replies, eval scores, PR URLs, student reflections or approvals.
