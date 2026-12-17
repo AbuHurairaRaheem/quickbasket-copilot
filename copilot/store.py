@@ -128,6 +128,34 @@ class Store:
         """Return copies of the tickets belonging to this instance."""
         return deepcopy(self._tickets)
 
+    def create_ticket(
+        self,
+        summary: str,
+        category: str,
+        priority: str,
+        order_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Validate and record a support ticket without consuming IDs on refusal."""
+        if not isinstance(summary, str) or not summary.strip() or len(summary) > 200:
+            return {"ok": False, "error": "Summary must contain 1 to 200 characters and cannot be blank."}
+        categories = ("order_status", "refund", "delivery_problem", "product_question", "complaint", "other")
+        if category not in categories:
+            return {"ok": False, "error": "Unknown ticket category."}
+        if priority not in ("low", "normal", "high", "urgent"):
+            return {"ok": False, "error": "Unknown ticket priority."}
+        canonical = normalize_order_id(order_id) if order_id is not None else None
+        if order_id is not None and canonical not in self._orders:
+            return {"ok": False, "error": "The ticket's order must exist."}
+        ticket_id = f"T-{len(self._tickets) + 1:04d}"
+        self._tickets.append({
+            "ticket_id": ticket_id,
+            "summary": summary,
+            "category": category,
+            "priority": priority,
+            "order_id": canonical,
+        })
+        return {"ok": True, "ticket_id": ticket_id}
+
     def list_refunds(self) -> list[dict[str, Any]]:
         """Return copies of the refunds belonging to this instance."""
         return deepcopy(self._refunds)
