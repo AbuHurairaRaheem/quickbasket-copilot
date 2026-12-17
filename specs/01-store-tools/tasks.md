@@ -3,8 +3,8 @@
 - Plan: specs/01-store-tools/plan.md
 - Each task is intended to fit within 30 minutes. No AI/student-only reviews remain pending until confirmed.
 
-- [ ] 1 (R1-R18): Commit spec, plan and tasks before code. Done when the planning commits exist; student independent spec review remains separately pending.
-- [ ] 2 (R1-R18, S4 prerequisite): Write all acceptance tests and offline fixtures; freeze installed Feature 1 dependencies. Done when tests run and fail because implementation is absent; commit red tests.
+- [x] 1 (R1-R18): Commit spec, plan and tasks before code. Spec 4034daa and plan/tasks 51bee8e committed; student independent spec review remains pending.
+- [x] 2 (R1-R18, S4 prerequisite): Write all acceptance tests and offline fixtures; freeze installed Feature 1 dependencies. Observed two collection errors, missing copilot package, before implementation; red tests committed separately.
 - [ ] 3 (R5, S4 prerequisite): Implement package, store_today and mask_pii. Done when date and privacy tests pass; commit.
 - [ ] 4 (R1-R4, R6, R18): Implement store loading, normalized order lookup and product search with copies. Done when lookup/search/privacy tests pass; commit.
 - [ ] 5 (R7-R14): Implement centralized refund checks and safe issuance. Done when every refund test passes, including direct refusal and numbering; commit.
