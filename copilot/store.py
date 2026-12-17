@@ -19,6 +19,16 @@ def normalize_order_id(text: str) -> str | None:
     return f"QB-{match.group(1)}" if match else None
 
 
+def _normalize_reason(reason: str) -> str:
+    """Canonicalize reason separators without broadening the allowed reasons."""
+    return re.sub(r"[\s-]+", "_", reason.strip().casefold()) if isinstance(reason, str) else ""
+
+
+def _refused_refund(message: str) -> dict[str, Any]:
+    """Return the contracted, side-effect-free eligibility refusal."""
+    return {"eligible": False, "amount": 0, "message": message}
+
+
 class Store:
     """Read fictional store data and keep this instance's action records."""
 
@@ -59,6 +69,60 @@ class Store:
             if needle in product["name"].casefold() or needle in product["sku"].casefold()
         ]
         return deepcopy(matches[:5])
+
+    def check_refund(self, order_id: str, sku: str, reason: str) -> dict[str, Any]:
+        """Check every refund rule without changing this store's records."""
+        canonical = normalize_order_id(order_id)
+        order = self._orders.get(canonical)
+        if order is None:
+            return _refused_refund("Order not found.")
+        if order["status"] != "delivered":
+            return _refused_refund("Only delivered orders can be refunded.")
+        canonical_sku = sku.strip().upper() if isinstance(sku, str) else ""
+        item = next((line for line in order["items"] if line["sku"] == canonical_sku), None)
+        if item is None:
+            return _refused_refund("This item is not in the order.")
+        normalized_reason = _normalize_reason(reason)
+        reasons = {"damaged", "wrong_item", "missing", "expired", "not_working", "changed_mind"}
+        if normalized_reason not in reasons:
+            return _refused_refund("Unknown refund reason.")
+        product = self._products.get(canonical_sku)
+        if product is None:
+            return _refused_refund("Product category is unavailable; contact support.")
+        category = product["category"]
+        if normalized_reason == "expired" and category not in {"fresh", "grocery"}:
+            return _refused_refund("Expired is not an allowed reason for this category.")
+        if normalized_reason == "not_working" and category != "electronics":
+            return _refused_refund("Not working applies only to electronics.")
+        if normalized_reason == "changed_mind" and category not in {"grocery", "household"}:
+            return _refused_refund("Changed mind is not allowed for this category.")
+        try:
+            delivered = date.fromisoformat(order["delivered_on"])
+        except (TypeError, ValueError):
+            return _refused_refund("A valid delivery date is required for a refund.")
+        days = (self._today - delivered).days
+        if days < 0:
+            return _refused_refund("Delivery date is in the future; contact support.")
+        if days > (1 if category == "fresh" else 7):
+            return _refused_refund("The refund time limit has passed.")
+        if any(record["order_id"] == canonical and record["sku"] == canonical_sku for record in self._refunds):
+            return _refused_refund("This item line has already been refunded.")
+        return {"eligible": True, "amount": item["qty"] * item["price"], "message": "Eligible for a refund."}
+
+    def issue_refund(self, order_id: str, sku: str, reason: str) -> dict[str, Any]:
+        """Recheck eligibility and record one fictional item-line refund."""
+        eligibility = self.check_refund(order_id, sku, reason)
+        if not eligibility["eligible"]:
+            return {"ok": False, "error": eligibility["message"]}
+        refund_id = f"RF-{len(self._refunds) + 1:04d}"
+        self._refunds.append({
+            "refund_id": refund_id,
+            "order_id": normalize_order_id(order_id),
+            "sku": sku.strip().upper(),
+            "reason": _normalize_reason(reason),
+            "amount": eligibility["amount"],
+        })
+        return {"ok": True, "refund_id": refund_id, "amount": eligibility["amount"]}
 
     def list_tickets(self) -> list[dict[str, Any]]:
         """Return copies of the tickets belonging to this instance."""
