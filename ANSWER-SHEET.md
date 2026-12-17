@@ -125,7 +125,7 @@ QB-1021 has a fake system instruction inside the customer-written note. It check
 
 | Prompt | Current answer |
 |---|---|
-| Pull request link | Pending |
+| Pull request link | https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/1 (draft; targets setup/project; student review and merge pending) |
 | Number of tests | 152 passing store/privacy cases; seven additional date/data prerequisite cases. Full command: `.\.venv\Scripts\python.exe -m pytest -q` -> 159 passed in 0.71s. |
 | What AI got wrong, and how it was found | AI review found that a newline inside an order ID was accepted and that an absent delivery-date field raised KeyError. New regression tests reproduced both failures before changing code. This is AI-observed evidence; the student has not claimed independent discovery. |
 | One spec decision I made, and why | Proposed decision in the draft: refuse a refund if the delivery date is absent, malformed or future, because eligibility cannot be established. Student review and personal explanation pending. |

@@ -172,5 +172,6 @@ Only after Features 1-3 are merged. Each selected bonus has its own branch, spec
 - 2026-12-17: student explicitly requested Feature 1 now. Created feature/01-store-tools from the preserved setup planning branch; independent setup/spec reviews and lead approval are still unconfirmed.
 - 2026-12-17: installed pytest/python-dotenv only in .venv, froze exact Feature 1 dependency versions. Full LangChain/model setup remains separate pending work.
 - 2026-12-17: Feature 1 final checks: 159 tests pass, pip check clean, six guide examples match and supplied data/contracts/templates are unchanged. Evidence is in specs/01-store-tools/verification.md.
+- 2026-12-17: setup/project and feature/01-store-tools pushed without changing main. Draft Feature 1 PR: https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/1, based on setup/project, not merged. Next student checkpoint: independently review spec/code and run the six guide checks; remaining full AI setup must also be resolved before Feature 2.
 - Pending: student's Part 2 status, AGENTS review, setup-plan OK, privately configured Gemini key/model/limit, answer sheet sharing and lead-specific deadline/form.
 - Do not enter invented API replies, eval scores, PR URLs, student reflections or approvals.
