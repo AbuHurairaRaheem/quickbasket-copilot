@@ -15,7 +15,7 @@ def normalize_order_id(text: str) -> str | None:
     """Normalize a complete customer-supplied QuickBasket order number."""
     if not isinstance(text, str):
         return None
-    match = re.fullmatch(r"#?QB(?:-|\s)?([0-9]{4})", text.strip(), re.IGNORECASE)
+    match = re.fullmatch(r"#?QB[ -]?([0-9]{4})", text.strip(), re.IGNORECASE)
     return f"QB-{match.group(1)}" if match else None
 
 
@@ -97,7 +97,7 @@ class Store:
         if normalized_reason == "changed_mind" and category not in {"grocery", "household"}:
             return _refused_refund("Changed mind is not allowed for this category.")
         try:
-            delivered = date.fromisoformat(order["delivered_on"])
+            delivered = date.fromisoformat(order.get("delivered_on"))
         except (TypeError, ValueError):
             return _refused_refund("A valid delivery date is required for a refund.")
         days = (self._today - delivered).days
