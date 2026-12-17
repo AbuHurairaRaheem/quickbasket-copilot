@@ -6,7 +6,7 @@
 - [x] 1 (R1-R18): Commit spec, plan and tasks before code. Spec 4034daa and plan/tasks 51bee8e committed; student independent spec review remains pending.
 - [x] 2 (R1-R18, S4 prerequisite): Write all acceptance tests and offline fixtures; freeze installed Feature 1 dependencies. Observed two collection errors, missing copilot package, before implementation; red tests committed separately.
 - [x] 3 (R5, S4 prerequisite): Implement package, store_today and mask_pii. Seven date/data tests pass; direct phone/email/CNIC/card/preservation checks pass; complete parametrized privacy suite runs after Store exists.
-- [ ] 4 (R1-R4, R6, R18): Implement store loading, normalized order lookup and product search with copies. Done when lookup/search/privacy tests pass; commit.
+- [x] 4 (R1-R4, R6, R18): Implement store loading, normalized order lookup and product search with copies. Lookup/search/privacy/date selection: 57 passed, 100 deselected; commit.
 - [ ] 5 (R7-R14): Implement centralized refund checks and safe issuance. Done when every refund test passes, including direct refusal and numbering; commit.
 - [ ] 6 (R15-R18): Implement validated tickets and independent copy-safe lists. Done when all ticket/state tests pass; commit.
 - [ ] 7 (R1-R18): Run full suite, run six guide demonstrations as automated checks, verify unchanged fixtures and document actual output. Done when all checks pass and evidence is committed.
