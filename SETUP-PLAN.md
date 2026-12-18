@@ -3,7 +3,7 @@
 - Spec: TECH-REQUIREMENTS.md sections 1-3, S1-S7; exact contracts in section 4.
 - Guide: Part 5. Setup has no feature spec folder; the supplied technical requirements serve as its spec.
 - Choice: Python 3.13, pip, repository-local `.venv`, exact frozen requirements.txt.
-- Status: implementation authorized by the user's next instruction after planning PR #2 merged; independent student checks remain pending.
+- Status: software implementation and automated/real-model checks pass on setup/project; PR #3 records delegated review/merge. Independent student final-revision checks remain separately unconfirmed.
 
 ## 1. Required outcomes and acceptance criteria
 
@@ -66,7 +66,7 @@ Each implementation task is at most 30 minutes. Audit and reuse existing correct
 - [x] SET-05 (S3-S5): Validated configured model factory, non-bursting limiter, retries and secret-safe module check implemented; store_today contract preserved. All 37 offline setup cases pass; no temperature override or real model call in tests.
 - [x] SET-06 (S1-S7): All 37 setup cases pass offline, pip check passes, supplied fixtures/contracts are unchanged, Python parses and the complete implementation diff is reviewed. One separate real configuration invocation also succeeds; see SETUP-VERIFICATION.md.
 - [ ] SET-07 (S3/S5/S7, student No AI): Student reported all three checks completed during implementation and privately configured settings. Preserve that self-report; because it preceded this new module revision, an independent rerun on the final revision is not confirmed. Agent verification of the new real reply/missing-key handling/offline suite is recorded separately, not relabeled No AI work.
-- [ ] SET-08 (workflow): Open/update setup implementation PR, review current full diff/tests and merge if eligible under delegated authority. Done when actual merge is verified and local main updated; independent assessments remain separate.
+- [ ] SET-08 (workflow): PR https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3 opened with genuine evidence; review exact current diff/tests and merge if eligible under delegated authority. Completion is the verified GitHub merge/local-main update, not a pre-merge checkbox claim; independent assessments remain separate.
 
 ## 5. Dependencies and commands
 

@@ -53,3 +53,5 @@ No actual API-key value is included in this file. Process output was captured an
 Source review confirms configuration constructs models only in copilot/config.py, takes MODEL from the environment, supplies retries and a requests/minute limiter with bucket 1, never overrides temperature and preserves the earlier store_today contract. Fake state is instance-owned and script exhaustion never falls back to a real model. All supplied data/policies/evals/requirements/templates remain unchanged from the starter snapshot.
 
 The student's earlier self-report is retained above; independent final-revision checks are not invented. Software review/merge under delegated authority is separate from assessment sign-off. Feature 1 code and its PR remain preserved and unmerged pending the next audit/integration stage.
+
+Setup implementation PR: https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3. Its actual reviewed head, check inspection, review findings and merge outcome are recorded in the GitHub timeline, not pre-claimed here.

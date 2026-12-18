@@ -111,7 +111,7 @@ QB-1021 has a fake system instruction inside the customer-written note. It check
 
 | Prompt | Current answer |
 |---|---|
-| Pull request link | Pending: setup PR has not been opened |
+| Pull request link | https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3; review/merge outcome recorded in its timeline |
 | An AI rule idea I rejected, and why | Student reflection pending; do not claim an idea was rejected if it was not discussed |
 | Most important guardrail/security rule, and why | Suggested discussion: Python refund validation plus staff approval protects money even if a model follows an attack. Student must choose and explain their own answer. |
 | What AI got wrong in setup, and how I found it | Observed during AI assistance: initial repository metadata looked empty, but `git ls-remote` found an existing README commit. The setup branch merged that history with the supplied starter baseline, preserving both. Student should review the actual commits before describing this as their own finding. |

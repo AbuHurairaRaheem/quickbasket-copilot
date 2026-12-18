@@ -22,7 +22,7 @@ No root spec.md/plan.md/tasks.md is added. All three required feature sets are p
 
 - docs/required-app-plan contains supplied kit/planning only and targets main. It does not import existing application/test implementation.
 - Existing Feature 1 code, tests-first history, 159 passing cases (verified 2026-12-18) and draft PR #1 are preserved on feature/01-store-tools. They are not merged by the planning PR.
-- setup/project now implements required configuration and the recording fake after merged planning, with 37 passing offline setup cases and one successful real model check on 2026-12-18. Its software PR review/merge is separate from the student's final-revision independent checks; see SETUP-VERIFICATION.md.
+- setup/project now implements required configuration and the recording fake after merged planning, with 37 passing offline setup cases and one successful real model check on 2026-12-18. Setup PR #3: https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3. Its software review/merge is separate from the student's final-revision independent checks; see SETUP-VERIFICATION.md and actual GitHub timeline.
 - This planning precedes future work, not the old Feature 1 code retroactively. Audit that branch after remaining setup before integrating it.
 - Documentation merge completes planning only. Feature statuses remain separate from implementation/merge and student-only assessments. Delegated agent review is never labeled independent student review.
 
