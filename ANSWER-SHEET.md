@@ -4,7 +4,7 @@ SMIT BootCamp 8.0
 
 **AI-assisted working draft, separate from README.md.** Requested by the student on 17 December 2026. Conceptual answers below are study drafts, not evidence that the independent No AI understanding check has been completed. Review and use them according to your lead's assessment rules. Personal reflections, manual results, scores and approvals are recorded only when actually supplied or observed.
 
-Based on the supplied QuickBasket-Answer-Sheet.docx, assignment guide, CLIENT-BRIEF.md and TECH-REQUIREMENTS.md. The supplied answer sheet has Parts A-F; the guide asks for Parts A-G. Ask the lead whether there is a newer sheet or a missing Part G.
+Based on the supplied QuickBasket-Answer-Sheet.docx, assignment guide, CLIENT-BRIEF.md and TECH-REQUIREMENTS.md. The current guide and DOCX both use Parts A-F. Implementation evidence below refers to the preserved feature/01-store-tools branch, not application code merged by the documentation-only planning PR. Required setup and Features 1-3 are current scope; bonuses are deferred unless later authorized.
 
 ## Part A: Details and links
 
@@ -116,7 +116,7 @@ QB-1021 has a fake system instruction inside the customer-written note. It check
 | Most important guardrail/security rule, and why | Suggested discussion: Python refund validation plus staff approval protects money even if a model follows an attack. Student must choose and explain their own answer. |
 | What AI got wrong in setup, and how I found it | Observed during AI assistance: initial repository metadata looked empty, but `git ls-remote` found an existing README commit. The setup branch merged that history with the supplied starter baseline, preserving both. Student should review the actual commits before describing this as their own finding. |
 | Model-check output | Pending: no real model check has run and no verified key/model has been supplied |
-| Setup test result | Pending: setup tests and application configuration are not implemented yet |
+| Setup test result | Seven date/data prerequisite cases pass within the 159-case suite. Full setup remains incomplete: get_model, the fake chat model and its real agent/tool-loop test are still pending. |
 | Environment evidence | `.venv` created; Python 3.13.7; `sys.prefix != sys.base_prefix` was True; pip path is inside `.venv`. Bundled pip bootstrap initially hit a sandbox temporary-directory permission error; the environment was successfully created with approved access. |
 | AGENTS evidence | Sections 1-12 filled; 39 rules across sections 4-12; placeholders removed; section 13 compared with the starter baseline and unchanged |
 | No AI setup checks | Pending: student must independently run real reply, missing-key handling and Wi-Fi-off setup tests |
@@ -125,12 +125,21 @@ QB-1021 has a fake system instruction inside the customer-written note. It check
 
 | Prompt | Current answer |
 |---|---|
-| Pull request link | Pending |
-| Number of tests | Pending; guide requires at least 18 |
-| What AI got wrong, and how I found it | Pending: record an actual example during development |
-| One spec decision I made, and why | Pending: student chooses after reviewing the draft spec |
-| A failing test after coding; test or code wrong? | Pending: record the real failure and compare with the accepted criterion |
-| Proof from the six guide calls | Pending: do not paste expected guide values as though they were observed execution |
+| Pull request link | https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/1 (draft; targets setup/project; student review and merge pending) |
+| Number of tests | 152 passing store/privacy cases; seven additional date/data prerequisite cases. Full command: `.\.venv\Scripts\python.exe -m pytest -q` -> 159 passed in 0.71s. |
+| What AI got wrong, and how it was found | AI review found that a newline inside an order ID was accepted and that an absent delivery-date field raised KeyError. New regression tests reproduced both failures before changing code. This is AI-observed evidence; the student has not claimed independent discovery. |
+| One spec decision I made, and why | Proposed decision in the draft: refuse a refund if the delivery date is absent, malformed or future, because eligibility cannot be established. Student review and personal explanation pending. |
+| A failing test after coding; test or code wrong? | `test_R11d_untrustworthy_delivery_date_refused[absent]` failed with KeyError. The implementation was wrong against draft criterion R11-d, which requires a refusal and unchanged records. It now reads the optional date safely; the test passes. |
+| Proof from the six guide calls | Actual AI-run demonstrations are recorded below and in specs/01-store-tools/verification.md. Independent student manual check pending. |
+
+Observed Feature 1 demonstration results:
+
+1. `get_order("qb1001")`: QB-1001, delivered, total 3020, phone `0300-*****67`.
+2. `get_order("QB-1018")`: note is `If I am not home, call my brother on [PHONE].`.
+3. `check_refund("QB-1003", "E-401", "damaged")`: eligible True, amount 6500.
+4. `check_refund("QB-1004", "H-301", "damaged")`: eligible False, amount 0, time limit passed.
+5. `check_refund("QB-1002", "F-104", "damaged")`: eligible False, amount 0, time limit passed.
+6. `mask_pii("Call 0300-1234567")`: `Call [PHONE]`.
 
 ### Feature 2: Agent and logs, R24-R29 and L1-L8
 
@@ -180,9 +189,9 @@ These are working session notes, not a signed-off end-of-day report. Student rev
 
 | Day | Observed progress | Next | Outstanding |
 |---|---|---|---|
-| 1, 2026-12-17, in progress | Read guide/contracts; verified starter data counts; initialized starter baseline and setup branch; preserved remote README history; created isolated `.venv`; drafted AGENTS, project plan, setup plan and this separate sheet. | Student reviews rules/setup plan; then install pinned dependencies, write failing setup tests and implement S1-S7. | Independent Part B/lead status, setup-plan approval, exact free Gemini model/quota, private key configuration and shared answer-sheet link. |
+| 1, 2026-12-17, in progress | Prepared the workspace, rules and separate answer sheet. On the student's instruction, implemented Feature 1 on its own branch with specs/plans before code and red tests before implementation. Final suite: 159 passed; six guide demonstrations match; input fixtures unchanged. | Student reviews Feature 1 and runs independent checks; finish remaining setup before the agent feature. | Independent Part B/lead status, setup/model prerequisites, exact free Gemini model/quota, private key configuration, shared answer-sheet link and PR reviews/merges. |
 | 2 | Pending | Pending | Pending |
 
-## Part G discrepancy
+## Planning review note, 2026-12-18
 
-The guide's final checklist refers to Parts A-G, but the supplied DOCX ends at Part F. No missing assessed questions have been invented. Ask the lead for clarification before final submission.
+The current PDF and original DOCX both use Parts A-F; the earlier missing-Part-G note has been corrected. Whole-app planning uses root AGENTS.md and separate specs/01-store-tools, specs/02-agent-logs and specs/03-guardrails directories. Setup uses the technical requirements plus SETUP-PLAN.md. This is planning work only; existing Feature 1 code/results and PR remain separate until setup and feature integration are reviewed. Student No AI checks and personal details still require actual confirmation. The user delegates agent PR review and merge when relevant checks pass; that does not claim student assessment completion.

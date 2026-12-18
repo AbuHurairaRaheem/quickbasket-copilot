@@ -1,91 +1,75 @@
-# Setup plan: pip and .venv
+# Setup plan: required Python project
 
-Spec: TECH-REQUIREMENTS.md sections 1-3, S1-S7, exact setup contracts in section 4.
-Branch: `setup/project`.
-Status: Proposed for student review. No application code written.
-This is setup planning, not a feature spec folder.
+- Spec: TECH-REQUIREMENTS.md sections 1-3, S1-S7; exact contracts in section 4.
+- Guide: Part 5. Setup has no feature spec folder; the supplied technical requirements serve as its spec.
+- Choice: Python 3.13, pip, repository-local `.venv`, exact frozen requirements.txt.
+- Status: planning prepared for delegated agent review, not completed implementation/student checks.
 
-## Scope and order
+## 1. Required outcomes and acceptance criteria
 
-1. Preserve the supplied starter kit in its local initial commit, connect origin, then work on `setup/project`. Merge the existing remote README history into this branch; publish through a PR without replacing remote main.
-2. Fill AGENTS sections 1-12, preserve section 13 exactly, and present these rules for student review.
-3. Create a project-local Python 3.13 `.venv`. This prepares the environment only; no global package installs.
-4. After Part 2/lead status and student OK for this plan, install the assignment's five required packages within `.venv` and freeze resolved versions to `requirements.txt`.
-5. Write setup tests before implementation, run them to observe expected missing-code failures, and commit the tests.
-6. Implement the scripted fake model, check it inside a real `create_agent` tool loop, and commit that completed task.
-7. Implement environment settings and the configuration check, make setup tests pass and commit that completed task.
-8. Copy `.env.example` to ignored `.env` only if `.env` does not exist. Student enters the key privately and verifies the exact free model/rate limit. No real-model call during automated tests.
-9. Student completes all three No AI manual setup checks, reviews the actual diff and fills personal PR-template sections.
-10. Push setup branch, open the PR with real results, then student review/merge before Feature 1.
-
-## Files
-
-| File | Purpose |
+| ID | Given / When / Then |
 |---|---|
-| AGENTS.md | Project working rules; section 13 unchanged |
-| PROJECT-PLAN.md | Every guide step and its evidence/student checkpoint |
-| SETUP-PLAN.md | This setup plan and task list |
-| requirements.txt | Exact dependency versions from the isolated environment |
-| copilot/__init__.py | Top-level importable application package |
-| copilot/config.py | `get_model()`, `store_today()` and `python -m copilot.config` |
-| tests/__init__.py | Importable local tests package |
-| tests/fakes.py | Scripted chat model with tool binding, call recording and no network |
-| tests/test_setup.py | Requirement-based setup tests |
-| .env | Local private settings, ignored and never committed |
+| S1-a | Given a clean Python 3.12/3.13 checkout, when dependencies are installed into .venv, then langchain 1.x >=1.7, langgraph, langchain-google-genai, python-dotenv and pytest are present, with exact versions frozen and no global install. |
+| S1-b | Given the index cannot satisfy S1, when installation fails, then record the actual error and ask user/lead; never silently lower the contract or edit the supplied requirements. |
+| S2-a | Given the repository root, when paths/imports are checked, then copilot/ is top-level beside tests/, data/, evals/ and specs/; runtime logs/ is ignored. |
+| S3-a | Given process environment settings and a different .env, when settings load, then explicit environment wins and secrets never appear in tracked source/logs. |
+| S4-a | Given isolated MODEL/key/rate settings, when get_model() uses a patched factory, then it selects exactly that model, a few retries and an in-memory requests/minute limiter, with no temperature argument. |
+| S4-b | Given missing/blank key or MODEL, or invalid/nonpositive REQUESTS_PER_MINUTE, when configuration runs, then return a clear short error without provider invocation, key exposure or traceback. |
+| S4-c | Given STORE_TODAY=2026-12-21, when store_today() runs, then return that ISO text; honor another explicit valid test date and reject malformed dates. |
+| S5-a | Given the student's verified free model/key, when python -m copilot.config runs, then make one real invocation and print its reply; a missing key fails clearly. This is a manual check, never a unit-test call. |
+| S6-a | Given scripted text/tool-call responses, when the fake is passed to create_agent, then bind_tools works, a tiny test tool executes, and subsequent recorded messages include its ToolMessage. |
+| S6-b | Given two fakes, when one consumes its script, then the other's script/history is unchanged; exhaustion fails usefully without a real-model fallback. |
+| S7-a | Given supplied data, when loaded, then counts are 25 orders and 20 products and policies are readable. |
+| S7-b | Given no key, .env loading or network, when setup tests run, then data, environment and fake-agent/tool loop tests all pass; date/data tests alone are not complete setup. |
 
-## Functions and behavior
+## 2. Files and contracts
 
-- `store_today() -> str`: load settings without overriding process environment and return the configured ISO date; the supplied store date is 2026-12-21.
-- `get_model()`: require nonempty GOOGLE_API_KEY and MODEL, validate REQUESTS_PER_MINUTE, create only the configured model with a few retries and an in-memory limiter (requests/minute converted to requests/second, bucket size 1). Omit temperature entirely.
-- Configuration entry point: make one real invocation and print its reply, or print a short useful configuration/provider error with a nonzero exit status and no exposed key/traceback.
-- Scripted fake model: accept text and AI messages/tool calls, record a copy of each message list, support `bind_tools`, work in `create_agent`, fail clearly when script is exhausted. Any optional structured-output support must also remain offline.
-
-## Test plan
-
-| Criterion | Check |
+| File | Work |
 |---|---|
-| S7 data | Supplied files parse and contain exactly 25 orders and 20 products; policies exist |
-| S6/S7 tool loop | Fake requests a tiny test tool, agent runs it, fake receives the ToolMessage and returns a scripted final reply |
-| S3/S7 environment | Settings use monkeypatched environment values; tests explicitly disable dotenv discovery/loading so local secrets never affect tests |
-| S4 validation | Missing/blank key and model fail clearly without initializing a provider |
-| S4 arguments | Monkeypatch model factory; assert configured model, key, retries, limiter and absence of temperature |
-| S4 rate | Invalid/nonpositive REQUESTS_PER_MINUTE fails clearly; valid configured rate yields the required limiter settings |
-| S5 entry point | Exercise missing-configuration handling offline; the student independently runs the real-reply check |
-| S6 isolation | Separate fake instances have separate scripts/call histories and exhaustion is explicit |
+| requirements.txt | All five required packages, exact pip freeze; optional packages deferred |
+| copilot/__init__.py | Top-level package |
+| copilot/config.py | get_model(), store_today() and real-check module entry; only real-model constructor |
+| tests/__init__.py | Local package marker if needed for unambiguous tests.fakes import |
+| tests/fakes.py | Scripted chat model, bind_tools, copied input histories and no network |
+| tests/test_setup.py | Every setup criterion including actual agent/fake tool loop |
+| tests/conftest.py | Isolated environment, blocked unintended network and temporary test output |
+| .env.example, .gitignore | Supplied unchanged; local .env and .venv ignored |
 
-Automated setup checks never need the Internet, a model key or `.env`. They are not evidence that the student's No AI checks occurred.
+get_model uses init_chat_model, configured MODEL/key, a few retries and InMemoryRateLimiter with requests/minute converted to requests/second and a non-bursting bucket. Omit temperature. Validate before provider initialization. Exact model name/free quota must be verified privately; the example value is not proof of availability.
 
-## Tasks (each at most 30 minutes)
+The fake is a minimal custom BaseChatModel checked against installed APIs. It supports scripted text and named tool-call AI messages, bind_tools and recording every received message list. Triage structured output is deferred with the bonus. Automated tests patch the provider or use the fake and never read a real .env or need a key.
 
-- [x] 0 (S1-S3): Inspect kit, Python and remote; preserve starter snapshot and create setup branch. Done when baseline exists and branch is `setup/project`.
-- [ ] 1 (workflow): Fill AGENTS and assignment tracker, present setup plan. Done when student has reviewed rules and agreed to this concrete plan; commit rules and plan separately from code.
-- [ ] 2 (S1): Create `.venv`, install required packages after plan approval, freeze exact versions. Done when executable and package paths are inside `.venv` and required versions satisfy S1.
-- [ ] 3 (S7): Write requirement-based setup tests only. Done when they run and fail for missing implementation; commit red tests.
-- [ ] 4 (S6): Implement fake model and package markers. Done when the scripted agent/tool loop and isolation checks pass; commit.
-- [ ] 5 (S3-S5): Implement settings, limiter, configured model factory and check command. Done when all offline setup tests pass and error handling exposes no key; commit.
-- [ ] 6 (S3): Prepare ignored local settings. Done when `.env` and `.venv` are ignored, the student fills private values, and staged files contain neither.
-- [ ] 7 (S5/S7, student No AI): Run real reply, missing key and Wi-Fi-off test checks. Done when student reports actual results; do not generate substitute evidence.
-- [ ] 8 (workflow): Review/push setup PR using complete template and actual test output. Done when student self-review and merge are confirmed, local main passes and PR link is recorded.
+## 3. Criterion-to-test mapping
 
-## Proposed commands
+| Criteria | tests/test_setup.py tests / evidence |
+|---|---|
+| S1-a, S1-b | test_S1a_required_versions plus actual installation evidence; an unavailable version is a blocker, not a fabricated passing test |
+| S2-a | test_S2a_package_and_paths |
+| S3-a | test_S3a_environment_precedence, test_S3b_private_files_ignored |
+| S4-a | test_S4a_model_factory_configuration, test_S4d_rate_limiter |
+| S4-b | test_S4b_missing_settings, test_S4e_invalid_rate |
+| S4-c | test_S4c_store_date; preserve existing correct date cases |
+| S5-a | test_S5a_clear_configuration_error offline; student's actual real reply separately |
+| S6-a | test_S6a_fake_inside_agent_calls_tool |
+| S6-b | test_S6b_fake_instances_isolated, test_S6c_script_exhausted |
+| S7-a | test_S7a_data_counts |
+| S7-b | Entire setup suite offline, including fake-agent loop and settings |
 
-Run in PowerShell from `D:\huraira_s documents\BOOTcamp\Quick-basket\quickbasket-copilot`:
+## 4. Tasks
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install 'langchain>=1.7,<2' langgraph langchain-google-genai python-dotenv pytest
-python -m pip freeze > requirements.txt
-python -m pytest
-python -m copilot.config
-```
+Each implementation task is at most 30 minutes. Audit and reuse existing correct work; do not rewrite history to manufacture tests-first evidence.
 
-If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` in place of `python` in each command. Do not alter machine execution policy just to activate.
-If the package index does not provide a version satisfying S1, record that result and ask the lead about the requirement; do not silently install a lower version or change the supplied contract.
+- [ ] SET-01 (S1-S7): Audit preserved setup/date work. Done when completed and missing criteria are recorded before edits.
+- [ ] SET-02 (S1-S3): Verify Python/.venv, install required packages and freeze. Done when isolated paths, exact required versions and pip check pass; ask if contract cannot be satisfied.
+- [ ] SET-03 (S2-S7): Write missing acceptance tests first. Done when genuine red tests are committed before new config/fake implementation.
+- [ ] SET-04 (S6): Implement fake and package markers. Done when agent/tool, history, isolation and exhaustion tests pass; commit.
+- [ ] SET-05 (S3-S5): Implement validated model factory, limiter/retries and module check, preserving store_today contract. Done when offline config tests pass with no temperature or secrets; commit.
+- [ ] SET-06 (S1-S7): Run full setup tests, verify fixtures unchanged and review staged paths. Done when actual results and contract alignment are recorded.
+- [ ] SET-07 (S3/S5/S7, student No AI): Privately fill key/model/quota; run real reply, empty-key/recovery and Wi-Fi-off tests. Done only after actual student confirmation.
+- [ ] SET-08 (workflow): Open/update setup implementation PR, review current full diff/tests and merge if eligible under delegated authority. Done when actual merge is verified and local main updated; independent assessments remain separate.
 
-## Risks and checkpoints
+## 5. Dependencies and commands
 
-- Git found an existing initial README commit on remote main. It has been preserved in the setup branch alongside the local starter baseline; generated changes stay on the setup branch and reach main through a PR.
-- No key is available yet; tests and preparation can be offline, but real-model checks/evals cannot be claimed.
-- Network restrictions may affect Git/pip. Record actual failures and request only the access needed.
-- Student-only reviews, understanding answers and manual checks remain pending until confirmed, as requested by the assignment.
+Merge reviewed whole-app planning first. Complete remaining setup, then audit/integrate Feature 1 with its preserved tests-first history and PR. Reconcile branches using normal merges; no force-push, deletion or fabricated chronology. Feature 2 depends on full fake-agent setup and merged store contracts. S8 CI is bonus and deferred.
+
+From an activated venv: python -m pip install -r requirements.txt; python -m pytest; python -m copilot.config. PowerShell can invoke .\.venv\Scripts\python.exe directly if activation is blocked. No machine execution-policy change or secret disclosure is needed.
