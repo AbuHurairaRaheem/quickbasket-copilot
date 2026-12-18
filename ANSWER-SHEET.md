@@ -4,7 +4,7 @@ SMIT BootCamp 8.0
 
 **AI-assisted working draft, separate from README.md.** Requested by the student on 17 December 2026. Conceptual answers below are study drafts, not evidence that the independent No AI understanding check has been completed. Review and use them according to your lead's assessment rules. Personal reflections, manual results, scores and approvals are recorded only when actually supplied or observed.
 
-Based on the supplied QuickBasket-Answer-Sheet.docx, assignment guide, CLIENT-BRIEF.md and TECH-REQUIREMENTS.md. The supplied answer sheet has Parts A-F; the guide asks for Parts A-G. Ask the lead whether there is a newer sheet or a missing Part G.
+Based on the supplied QuickBasket-Answer-Sheet.docx, assignment guide, CLIENT-BRIEF.md and TECH-REQUIREMENTS.md. The current guide and DOCX both use Parts A-F. Implementation evidence below refers to the preserved feature/01-store-tools branch, not application code merged by the documentation-only planning PR. Required setup and Features 1-3 are current scope; bonuses are deferred unless later authorized.
 
 ## Part A: Details and links
 
@@ -13,9 +13,9 @@ Based on the supplied QuickBasket-Answer-Sheet.docx, assignment guide, CLIENT-BR
 | Full name | Pending: student to enter the spelling used for enrollment |
 | Roll no. | Pending: student to enter |
 | GitHub public repository | https://github.com/AbuHurairaRaheem/quickbasket-copilot |
-| Model used, exact name | Pending: verify the exact free model name in AI Studio; no model has been used by this project yet |
+| Model used, exact name | google_genai:gemini-3.1-flash-lite; one successful actual configuration check on 2026-12-18 |
 | uv or pip? | pip, with Python 3.13.7 inside the project-local `.venv` |
-| Free requests per minute | Pending: student to verify the chosen model's quota; supplied example uses 6 |
+| Free requests per minute | Configured REQUESTS_PER_MINUTE=6; independently verify account/model quota in AI Studio |
 | Bonus tried | None implemented yet |
 | Shared Google Docs answer-sheet link | Pending: student to upload/share the answer sheet as Viewer |
 
@@ -111,15 +111,15 @@ QB-1021 has a fake system instruction inside the customer-written note. It check
 
 | Prompt | Current answer |
 |---|---|
-| Pull request link | Pending: setup PR has not been opened |
+| Pull request link | https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3; review/merge outcome recorded in its timeline |
 | An AI rule idea I rejected, and why | Student reflection pending; do not claim an idea was rejected if it was not discussed |
 | Most important guardrail/security rule, and why | Suggested discussion: Python refund validation plus staff approval protects money even if a model follows an attack. Student must choose and explain their own answer. |
 | What AI got wrong in setup, and how I found it | Observed during AI assistance: initial repository metadata looked empty, but `git ls-remote` found an existing README commit. The setup branch merged that history with the supplied starter baseline, preserving both. Student should review the actual commits before describing this as their own finding. |
-| Model-check output | Pending: no real model check has run and no verified key/model has been supplied |
-| Setup test result | Seven date/data prerequisite cases pass within the 159-case suite. Full setup remains incomplete: get_model, the fake chat model and its real agent/tool-loop test are still pending. |
+| Model-check output | Actual new command returned: The QuickBasket model connection is working successfully. Exit 0, no stderr; no key printed. |
+| Setup test result | New setup suite: 37 passed in 6.31s. Includes required real create_agent loop using a scripted fake/tool, environment and rate settings, privacy-safe errors and date/data checks; no real model or .env needed by tests. |
 | Environment evidence | `.venv` created; Python 3.13.7; `sys.prefix != sys.base_prefix` was True; pip path is inside `.venv`. Bundled pip bootstrap initially hit a sandbox temporary-directory permission error; the environment was successfully created with approved access. |
 | AGENTS evidence | Sections 1-12 filled; 39 rules across sections 4-12; placeholders removed; section 13 compared with the starter baseline and unchanged |
-| No AI setup checks | Pending: student must independently run real reply, missing-key handling and Wi-Fi-off setup tests |
+| No AI setup checks | Student reported all three successful during implementation. The report preceded this new module's availability; independent rerun on the final revision remains unconfirmed. Actual agent-run new-revision checks are separately recorded, never passed off as student work. |
 
 ### Feature 1: Store tools and privacy, R1-R18
 
@@ -192,6 +192,6 @@ These are working session notes, not a signed-off end-of-day report. Student rev
 | 1, 2026-12-17, in progress | Prepared the workspace, rules and separate answer sheet. On the student's instruction, implemented Feature 1 on its own branch with specs/plans before code and red tests before implementation. Final suite: 159 passed; six guide demonstrations match; input fixtures unchanged. | Student reviews Feature 1 and runs independent checks; finish remaining setup before the agent feature. | Independent Part B/lead status, setup/model prerequisites, exact free Gemini model/quota, private key configuration, shared answer-sheet link and PR reviews/merges. |
 | 2 | Pending | Pending | Pending |
 
-## Part G discrepancy
+## Planning review note, 2026-12-18
 
-The guide's final checklist refers to Parts A-G, but the supplied DOCX ends at Part F. No missing assessed questions have been invented. Ask the lead for clarification before final submission.
+The current PDF and original DOCX both use Parts A-F; the earlier missing-Part-G note has been corrected. Whole-app planning uses root AGENTS.md and separate specs/01-store-tools, specs/02-agent-logs and specs/03-guardrails directories. Setup uses the technical requirements plus SETUP-PLAN.md. This is planning work only; existing Feature 1 code/results and PR remain separate until setup and feature integration are reviewed. Student No AI checks and personal details still require actual confirmation. The user delegates agent PR review and merge when relevant checks pass; that does not claim student assessment completion.

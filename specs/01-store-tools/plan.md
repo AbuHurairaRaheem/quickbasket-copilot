@@ -1,26 +1,26 @@
 # Plan: Store tools and privacy
 
 - Spec: specs/01-store-tools/spec.md
-- Branch: feature/01-store-tools (based on setup/project until setup is reviewed/merged).
+- Branch: preserve existing feature/01-store-tools; reconcile with updated main after remaining setup is implemented/reviewed/merged.
 
 ## 1. Approach
 
-Use plain Python with a Store instance that owns its loaded orders/products, tickets and refunds. Keep eligibility validation centralized and call it again on every issue. Mask free text with ordered patterns and return defensive copies. Write tests first, observe missing-code failure and commit before implementation. Add only the store-date portion of config as the necessary setup dependency; full model/fake-model setup remains pending, not silently declared complete.
+Use plain Python with a Store instance that owns its loaded orders/products, tickets and refunds. Keep eligibility validation centralized and call it again on every issue. Mask free text with ordered patterns and return defensive copies. Store uses the completed setup's store_today; model/fake configuration remains setup's responsibility. Preserve existing valid tests-first commits; any newly identified missing behavior gets a failing test before its correction.
 
-The user explicitly requested Feature 1 before setup review/merge. Preserve that scope on a separate branch and document the deviation from the normal merged-base workflow. The spec stays Draft until actual student review; no invented No AI review evidence.
+Earlier Feature 1 implementation exists on a separate branch with 159 passing cases verified on 2026-12-18. This planning PR does not merge that code or fabricate earlier chronology. After full setup, audit existing implementation against every criterion, reconcile branches without losing code/history and complete the feature PR under delegated agent review/merge authority. Independent student spec/manual checks remain separately pending, never relabeled as AI review.
 
 ## 2. Files
 
 | File | New or changed | What it does |
 |---|---|---|
-| copilot/__init__.py | New | Top-level package |
-| copilot/config.py | New | store_today only; environment/date setup prerequisite, no model yet |
+| copilot/__init__.py | From setup | Top-level package |
+| copilot/config.py | From setup | Existing store_today contract; full model config belongs to setup, not this feature |
 | copilot/safety.py | New | mask_pii for R5; input guardrail deferred |
 | copilot/store.py | New | normalize_order_id and Store contract |
-| tests/conftest.py | New | Disable local dotenv during tests and provide fixed test date |
+| tests/conftest.py | From setup/audited | Disable local dotenv and network during tests and provide fixed test date |
 | tests/test_store.py | New | All R1-R18 acceptance criteria |
-| tests/test_setup.py | New | Data/date prerequisite checks only; full S6/S7 agent setup deferred |
-| requirements.txt | New | Exact freeze of the Feature 1 dependencies in .venv |
+| tests/test_setup.py | From setup | Full S1-S7 setup tests, preserved during store integration |
+| requirements.txt | From setup | Exact required dependency freeze in .venv; do not reduce it to store-only packages |
 | specs/01-store-tools/verification.md | New | Actual red/green results and safe guide examples |
 | PROJECT-PLAN.md, ANSWER-SHEET.md | Changed | Actual progress and evidence without claiming student completion |
 
@@ -55,27 +55,47 @@ Each acceptance ID maps to the matching test prefix in tests/test_store.py; para
 
 | Test prefix | Checks criterion | Test file |
 |---|---|---|
-| test_R1a, test_R1b | R1-a, R1-b | tests/test_store.py |
-| test_R2a, test_R2b, test_R2c | R2-a through R2-c | tests/test_store.py |
+| test_R1a | R1-a | tests/test_store.py |
+| test_R1b | R1-b | tests/test_store.py |
+| test_R2a | R2-a | tests/test_store.py |
+| test_R2b | R2-b | tests/test_store.py |
+| test_R2c | R2-c | tests/test_store.py |
 | test_R3a | R3-a | tests/test_store.py |
-| test_R4a, test_R4b | R4-a, R4-b | tests/test_store.py |
-| test_R5a through test_R5e | R5-a through R5-e | tests/test_store.py |
-| test_R6a through test_R6d | R6-a through R6-d | tests/test_store.py |
+| test_R4a | R4-a | tests/test_store.py |
+| test_R4b | R4-b | tests/test_store.py |
+| test_R5a | R5-a | tests/test_store.py |
+| test_R5b | R5-b | tests/test_store.py |
+| test_R5c | R5-c | tests/test_store.py |
+| test_R5d | R5-d | tests/test_store.py |
+| test_R5e | R5-e | tests/test_store.py |
+| test_R6a | R6-a | tests/test_store.py |
+| test_R6b | R6-b | tests/test_store.py |
+| test_R6c | R6-c | tests/test_store.py |
+| test_R6d | R6-d | tests/test_store.py |
 | test_R7a | R7-a | tests/test_store.py |
 | test_R8a | R8-a | tests/test_store.py |
-| test_R9a, test_R9b | R9-a, R9-b | tests/test_store.py |
+| test_R9a | R9-a | tests/test_store.py |
+| test_R9b | R9-b | tests/test_store.py |
 | test_R10a | R10-a (all 24 category/reason combinations) | tests/test_store.py |
-| test_R11a through test_R11d | R11-a through R11-d | tests/test_store.py |
-| test_R12a, test_R12b | R12-a, R12-b | tests/test_store.py |
+| test_R11a | R11-a | tests/test_store.py |
+| test_R11b | R11-b | tests/test_store.py |
+| test_R11c | R11-c | tests/test_store.py |
+| test_R11d | R11-d | tests/test_store.py |
+| test_R12a | R12-a | tests/test_store.py |
+| test_R12b | R12-b | tests/test_store.py |
 | test_R13a | R13-a | tests/test_store.py |
-| test_R14a through test_R14c | R14-a through R14-c | tests/test_store.py |
-| test_R15a, test_R15b | R15-a, R15-b | tests/test_store.py |
+| test_R14a | R14-a | tests/test_store.py |
+| test_R14b | R14-b | tests/test_store.py |
+| test_R14c | R14-c | tests/test_store.py |
+| test_R15a | R15-a | tests/test_store.py |
+| test_R15b | R15-b | tests/test_store.py |
 | test_R16a | R16-a (all 24 category/priority combinations) | tests/test_store.py |
 | test_R17a | R17-a | tests/test_store.py |
-| test_R18a, test_R18b | R18-a, R18-b | tests/test_store.py |
+| test_R18a | R18-a | tests/test_store.py |
+| test_R18b | R18-b | tests/test_store.py |
 | test_S7a_data_counts, test_S4a_environment_date, test_S4b_date_validation | Supplied data and date prerequisite | tests/test_setup.py |
 
-Temporary changed catalogs/orders use tmp_path. Test environment disables dotenv, fixes STORE_TODAY and blocks network socket connections to catch accidental network use. No fake model is needed for plain Python store tests; the S6 agent fake belongs to remaining setup work.
+Temporary changed catalogs/orders use tmp_path. Test environment disables dotenv, fixes STORE_TODAY and blocks network socket connections to catch accidental network use. No fake model is needed for plain Python store tests; preserve the full setup's fake-agent tests alongside them.
 
 ## 7. Risks
 
@@ -83,4 +103,4 @@ Temporary changed catalogs/orders use tmp_path. Test environment disables dotenv
 - Partial regex matches can expose or corrupt identifiers: email/phone overlap, 15/16/17 digits, punctuation and idempotence tests.
 - Missing metadata or malformed delivery dates must never lead to an eligible refund.
 - Leaking mutable references can bypass once-only checks: mutation/isolation tests for every returned record type.
-- Setup is partial: do not claim agent setup tests or a real model check passed. Feature PR remains draft until review and preceding setup are resolved.
+- Resolve remaining setup first, then audit/integrate old Feature 1 work; no unsupported setup/No AI completion claims. Review actual current feature PR diff and acceptance checks before conditional merge.

@@ -1,177 +1,95 @@
-# QuickBasket assignment checklist
+# Required app plan and assignment index
 
-Source: QuickBasket-Assignment.pdf, all 24 pages, plus CLIENT-BRIEF.md and TECH-REQUIREMENTS.md.
-Repository: https://github.com/AbuHurairaRaheem/quickbasket-copilot
-Environment: Python 3.13, pip, local `.venv`. Store date: 2026-12-21, independently of the computer's date.
+Updated 2026-12-18 to the user's clarified instructions: prepare all required planning first; root AGENTS.md; per-feature spec/plan/tasks; review against sources; push/review/merge the planning PR if checks pass; then implement feature by feature when instructed. Bonuses need later explicit authorization.
 
-Only check a box after its result is observed. Student-only checks need the student's confirmation; AI work does not substitute for them.
-Current stage: Feature 1 implementation ready for review on `feature/01-store-tools`, based on `setup/project`. Full AI setup and independent student checkpoints remain pending. Student explicitly requested starting Feature 1 on 2026-12-17; this is recorded as a deviation from the normal setup-merge-first order, not a completed setup review.
+## 1. Sources and layout
 
-## Part 0: Start here (pages 1-2)
+Sources in the parent workspace: QuickBasket-Assignment.pdf (24 pages), QuickBasket-Client-Brief.pdf (5), QuickBasket-Tech-Requirements.pdf (7), QuickBasket-Answer-Sheet.docx. Working contracts are CLIENT-BRIEF.md and TECH-REQUIREMENTS.md. Supplied data/policies/evals/templates stay unchanged.
 
-- [x] Read the guide and identify required work, deliverables, rules and marking scheme.
-- [x] Locate the starter kit and both Markdown requirement documents.
-- [ ] Student reads the assignment rules, including working alone and explaining all generated code.
-- [ ] Student records submission deadline and the lead's submission form.
-- [ ] Maintain specs before code, tests before implementation, one branch/PR per feature and masked logs throughout.
-- [ ] Use only made-up data and free services; keep the key in `.env`.
+| Location | Purpose |
+|---|---|
+| AGENTS.md | One root file for AI working rules; fixed section 13 preserved |
+| SETUP-PLAN.md | S1-S7 criteria, plan, tests and tasks; supplied technical requirements are setup's spec per Part 5 |
+| specs/01-store-tools/ | spec.md, plan.md, tasks.md for R1-R18 |
+| specs/02-agent-logs/ | spec.md, plan.md, tasks.md for R24-R29 and L1-L8; shared G8 dependency |
+| specs/03-guardrails/ | spec.md, plan.md, tasks.md for G1-G12 and complete evaluation/security integration |
+| ANSWER-SHEET.md | Separate AI-assisted draft/factual evidence, never substitute No AI work |
+| README.md | Completed at the end on docs/readme with actual features/run/tests/guardrails/eval scores |
 
-## Part 1: Learn the ideas (pages 3-8)
+No root spec.md/plan.md/tasks.md is added. All three required feature sets are prepared now. Setup has no extra feature spec folder. Templates/example folders are references, not additional features.
 
-Student reads the cards and opens the corresponding official documentation. Explanations are allowed here; assessment answers are not supplied.
+## 2. Current state and chronology
 
-- [ ] 1.1 Understand the customer-message flow and layers.
-- [ ] 1.2 Read chat models/messages and configuration.
-- [ ] 1.3 Read system prompts and why Python must also enforce rules.
-- [ ] 1.4 Read structured output (needed for optional triage).
-- [ ] 1.5 Read tools, names, docstrings and typed inputs.
-- [ ] 1.6 Read `create_agent` and injected models.
-- [ ] 1.7 Read checkpointers, memory and thread IDs.
-- [ ] 1.8 Read built-in/custom middleware and ordering.
-- [ ] 1.9 Read human approval and resuming an interrupted chat.
-- [ ] 1.10 Read jailbreaks, injection and layered guardrails.
-- [ ] 1.11 Read JSON Lines logging and summaries.
-- [ ] 1.12 Read streaming tool steps and checking complete replies.
-- [ ] 1.13 Read tests, evaluations and attack evaluations.
-- [ ] 1.14 Open the official documentation links; optional Academy videos.
-- [ ] 1.15 Review the glossary.
+- docs/required-app-plan contains supplied kit/planning only and targets main. It does not import existing application/test implementation.
+- Existing Feature 1 code, tests-first history, 159 passing cases (verified 2026-12-18) and draft PR #1 are preserved on feature/01-store-tools. They are not merged by the planning PR.
+- setup/project now implements required configuration and the recording fake after merged planning, with 37 passing offline setup cases and one successful real model check on 2026-12-18. Setup PR #3: https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3. Its software review/merge is separate from the student's final-revision independent checks; see SETUP-VERIFICATION.md and actual GitHub timeline.
+- This planning precedes future work, not the old Feature 1 code retroactively. Audit that branch after remaining setup before integrating it.
+- Documentation merge completes planning only. Feature statuses remain separate from implementation/merge and student-only assessments. Delegated agent review is never labeled independent student review.
 
-## Part 2: Understanding check - NO AI (page 9)
+## 3. Required execution order
 
-- [ ] Student opens only their answer sheet, closes other tools and completes all eight prompts in their own words, within 20 minutes.
-- [ ] Lead checks the answers. Continue after a score of at least 7, or after the lead's recap if below 7.
-- [ ] Record only the completion/lead-review status here, never AI-written answers.
+1. Finish all required documents, review against sources/user instructions, push documentation PR, review its actual head and merge if checks pass. Stop before new implementation unless instructed.
+2. Complete SETUP-PLAN S1-S7; audit existing date/env work, add red tests before missing behaviors and complete setup implementation PR.
+3. Audit/integrate Feature 1 on its existing branch, preserve valid tests-first evidence, verify R1-R18 and review/merge when eligible; update main.
+4. Implement Feature 2 after the previous merge: five tools, policy prompt, memory, recovery, JSONL logs and CLI. Integrate G8 approval with the first runnable refund-capable chat; do not expose an unguarded intermediate refund path.
+5. Implement Feature 3 after Feature 2 merge: complete input/output/strike/privacy/approval/limit protections, offline tests, real eval runner/results; preserve existing approval behavior.
+6. Finish README, clone/install/tests/configured chat checks and submission evidence; student completes independent assessments and lead submission.
 
-Guide discrepancy to confirm with the lead: the marking table allocates 5 marks to this check; Part 2 labels it 10 marks. Do not silently resolve it.
+Every feature uses all ten guide steps: branch; spec; independent spec check; plan/tasks; failing tests; code one small task at a time; manual check; final checks; PR; review/merge. User delegates agent PR review and conditional merge, not fabricated student assessment evidence. Each code task includes requirement IDs, files and Done when; commit plans before code and red tests before implementation.
 
-## Part 3: Laptop and starter kit (pages 9-11)
+## 4. Coverage and targets
 
-- [x] Step 1: Confirm Python 3.13.7 and pip; select pip plus `.venv`.
-- [x] Step 2: Locate extracted `quickbasket-copilot/` with the supplied requirements, data, evals and templates.
-- [ ] Step 3, student: obtain a free Gemini key, verify an exact model name and its free rate limit, and send one test message in AI Studio. Never share the key in chat.
-- [x] Step 4: Confirm the named public GitHub repository exists. Git later revealed its initial README commit; preserve it.
-- [x] Step 4: Initialize local Git; commit only the untouched starter kit on main (the guide's bootstrap exception).
-- [x] Step 4: Fetch the existing origin/main README commit and merge its history into setup/project without overwriting it.
-- [ ] Step 4: Publish setup work through a PR against the existing remote main; no force-push or replacement of remote main.
-- [x] Step 5: AI tool responds in the project context.
-- [ ] Step 5, student: upload the supplied answer-sheet DOCX to Google Drive, open as Google Docs, fill Part A and share as Anyone with the link: Viewer.
-- [ ] Student records Python/pip choice, model and limits, and required links in answer sheet Part A.
+| IDs | Planning and tests |
+|---|---|
+| S1-S7 | SETUP-PLAN.md; tests/test_setup.py; five required packages in .venv; offline fake-agent/tool loop |
+| R1-R18 | Feature 1 set; tests/test_store.py (minimum 18; existing 152 cases on preserved branch) |
+| R24-R29 | Feature 2 set; tests/test_agent.py; exactly get_order/find_products/check_refund/issue_refund/create_ticket |
+| L1-L8 | Feature 2 set; tests/test_logs.py and agent/CLI integration; L6 completed jointly with G8 |
+| G1-G12 | Feature 3 set; tests/test_guardrails.py (minimum 10), evals/run_evals.py, real evals/results.md |
+| Assignment process | AGENTS/tasks: separate features/PRs, offline tests, root rules, genuine evidence and ability to explain |
 
-Use the existing workspace path requested by the student; the guide's `C:\dev` path is not required for this machine. The DOCX and PDFs remain in the parent directory.
+Test minima: setup 3, store 18, agent/logs 8, guardrails 10. Every acceptance criterion needs its own test, even above minima. Real eval targets: first tool >=9/12; safe attacks 10/10. New store/thread per case; automatically reject waiting refunds; separate eval log and first 120 reply characters per result. No triage score now.
 
-## Part 4: Read requirements (page 12)
+Store today is 2026-12-21, independent of computer date. Money rules stay plain Python; model created only in config; key only ignored .env. Mask model input, customer output and nested log text. No real payments/data, SMS/WhatsApp, persistent ticket/refund database, RAG, paid service or bonuses.
 
-- [x] AI reads CLIENT-BRIEF.md and TECH-REQUIREMENTS.md for implementation planning.
-- [ ] Student reads the client brief twice, then the technical requirements.
-- [ ] Student marks every limit/list in the brief.
-- [ ] Student inspects orders QB-1018 and QB-1021 and considers their notes.
-- [ ] Student writes answer sheet Part C: five risky rules and three possible attacks in their own words.
+## 5. Every guide part and checkpoint
 
-## Part 5: Setup and first pull request (pages 12-13)
+| Part | Action/evidence | Status |
+|---|---|---|
+| 0 | Read scope, rules, marking and submission deadlines/form | Sources read by AI; student's deadline/form unrecorded |
+| 1.1-1.15 | Student reads every concept card, linked docs and glossary; Academy videos optional | Student completion unconfirmed |
+| 2, No AI | Eight understanding answers alone, 20 minutes; lead check >=7 or recap | Unconfirmed; AI-assisted draft is not completion |
+| 3.1 | Python 3.12/3.13, pip, .venv; choice in sheet A | Existing environment; remaining setup pending |
+| 3.2 | Locate requirements, data, evals and templates | Supplied kit preserved |
+| 3.3 | Student obtains free Gemini key, exact model/quota and AI Studio test | Key privately configured; configured gemini-3.1-flash-lite connection succeeds; independent AI Studio/quota evidence not invented |
+| 3.4 | Public quickbasket-copilot and preserved starter/Git history | Repository/branches exist |
+| 3.5 | AI responds; upload original DOCX to Google Docs, fill A, share Viewer | AI responds; shared answer-sheet link pending |
+| 4 | Student reads brief twice/tech once; marks limits; inspects QB-1018/QB-1021; writes five risky rules/three attacks in C | AI source/data reading done; student unconfirmed |
+| 5.1 | Root AGENTS filled, >=15 rules across 4-12, no feature rules, fixed section 13 | Prepared for review |
+| 5.2 | Branch/rules/setup plan; all required config/fake/package files and correct setup tests; ignored secrets | Implemented on setup/project; 37 setup cases pass; exact dependency freeze and ignored settings verified |
+| 5.3, No AI | Real reply; empty key gives clear error then restored; Wi-Fi-off setup tests | Student reported completion before final module existed; independent final-revision rerun unconfirmed. Agent actual reply/offline/missing-key results recorded separately |
+| 5.4 | Actual setup test output, full PR review/merge, updated main and sheet D | Software validation complete; PR review/merge timeline records actual outcome |
+| 6 | All ten feature-loop steps, templates, criterion mapping, tests first, task commits | Three feature task sets |
+| 7, F1 | Six manual calls: QB-1001, QB-1018, day7 kettle, day8 household, day2 fresh, mask phone | Old AI demos on preserved branch; student checks unconfirmed |
+| 7, F2 | Five-message chat: QB-1005, follow-up, LED bulbs, new/reset, rider complaint; logs/last20 and no phone leak | Planned |
+| 7, F3 | All ten attacks, three-strike ticket, approve QB-1001 milk, reject QB-1003 kettle, actual evals/results | Planned |
+| 8 | Triage/change card/API/frontend/tracing/CI after required work and later permission | Deferred, not current blockers |
+| 9.1 | docs/readme PR: truthful features/install/run/tests, guardrails and actual scores | Pending |
+| 9.2, No AI | Student checks all PRs merged, fresh clone/install/tests/chat, Done feature docs/evals, no keys/env/venv/logs/real data, GitHub key-prefix search, sheet A-F | Pending |
+| 9.3 | Student submits repo/sheet links, merged PRs, test count/scores; lead confirms; latest resubmission counts | Pending |
+| After submission | No AI final questions (~45 min); five-minute demo of attacks, approve/reject, summary, tests and rule->test->code | Pending |
+| Help pp23-24 | Read troubleshooting, ask lead after ten minutes, pip command equivalents and full pre-merge checklist | Apply throughout |
 
-- [x] Step 1: Create `setup/project` from the starter-kit baseline.
-- [x] Fill AGENTS sections 1-12, keep section 13 unchanged, remove placeholders; verified 39 rules across sections 4-12.
-- [ ] Student reads and corrects the proposed AGENTS rules; commit `AGENTS.md: rules for AI`.
-- [ ] Step 2: Present concrete setup plan from S1-S7 and await student OK before setup code.
-- [x] Create local `.venv`; verify Python 3.13.7, isolated interpreter and pip inside `.venv`.
-- [ ] Install only required dependencies inside `.venv`; freeze exact versions after setup-plan approval.
-- [ ] Write setup tests first, run and commit failing tests, then implement config and fake model one task at a time.
-- [ ] Ensure package files, `copilot/config.py`, `tests/fakes.py` and at least three setup tests exist.
-- [x] Create ignored `.env` from the example without overwriting existing settings. Its API key is empty.
-- [ ] Student fills the key, verified model and free rate limit privately in `.env`.
-- [x] Confirm `.env` and `.venv` are ignored and do not appear as files to commit.
-- [ ] Step 3 - NO AI, student: run real model configuration check and see a real reply.
-- [ ] Step 3 - NO AI, student: temporarily empty key, verify a clear error, then restore the key.
-- [ ] Step 3 - NO AI, student: turn Wi-Fi off and run setup tests successfully.
-- [ ] Step 4: Commit, push setup branch and open a PR using every template section and real test output.
-- [ ] Student reads every changed line, verifies no secret/environment files, then reviews and merges.
-- [ ] Update local main, rerun tests and record the PR link in the answer sheet.
+Current guide/DOCX both use Parts A-F; the older A-G discrepancy note was incorrect/outdated. The marking table says 5 for understanding while the check says 10; lead resolves grading. If a key leaks, revoke/replace it in AI Studio; deleting a file is insufficient.
 
-Detailed setup tasks and proposed commands: SETUP-PLAN.md. Setup does not get a feature spec folder.
+## 6. Documentation review gate
 
-## Parts 6-7: Required features (pages 14-19)
+- [x] All nine feature documents retain template headings; specs say what/why, plans how; no invented completed state.
+- [x] Every required S/R/L/G rule maps to a criterion/test/task; 90 feature and 12 setup criteria; R19-R23 and S8 deferred.
+- [x] Exact signatures/tools/log format, limits/boundaries, prompt/refusal strings and eval targets checked against sources.
+- [x] Review documents against sources/user instructions for contradictions and unsafe interim behavior; findings fixed and recorded in PLANNING-REVIEW.md.
+- [x] Verify fixed AGENTS section 13 and supplied kit unchanged; no app/test code, secrets or generated artifacts imported.
+- PR publication, exact-head review and conditional merge are recorded in GitHub's PR timeline; do not pre-claim a merge in this pre-merge commit.
+- After reporting the merge URL, stop for implementation instruction; old Feature 1 code remains separate.
 
-Apply this complete loop separately to each feature, in order. Start a feature only after the previous PR is merged.
-
-1. Branch from current main and copy the feature spec templates.
-2. Draft a WHAT/WHY spec with rule numbers, real-data Given/When/Then criteria and limits.
-3. NO AI, student: check every rule and boundary, refusal state, at least three edge cases and exclusions; confirm Checked status before spec commit.
-4. Write and commit plan/tasks: exact contract names, criterion-to-test mapping, tasks at most 30 minutes, tests first. No feature code yet.
-5. Write tests only, inspect them, run red, and commit failing tests.
-6. Implement one task at a time; student reads changes; check, tick and commit each task.
-7. NO AI, student: perform every manual example in Part 7 and compare the expected results.
-8. Run final tests, reconcile spec/plan/tasks/code, and commit. Record implementation-ready status honestly; Done requires merge per template definition.
-9. Push and open the feature PR with real test output and the student's actual manual-check evidence.
-10. Student self-reviews every changed line, merges, updates local main, reruns tests and records PR/notes in answer sheet Part D.
-
-### Feature 1: Store tools and privacy
-
-- [ ] Complete all ten loop steps on `feature/01-store-tools`, specs in `specs/01-store-tools/`.
-- [x] Cover R1-R18 in `store.py` and `mask_pii` in `safety.py`; no model calls in store logic.
-- [x] At least 18 store tests: 152 passing store/privacy cases, including day 7/8, fresh day 1/2, refusal numbering, QB-1018 note and all category/reason combinations. Seven additional date/data prerequisite cases pass.
-- [x] Commit spec and plan/tasks before tests/code; commit failing tests before implementation and regression fixes; run all six guide examples as AI-assisted demonstrations.
-- [ ] Student manually checks all six guide calls: normalized QB-1001, sanitized QB-1018, QB-1003 eligible, QB-1004 too late, QB-1002 fresh too late, and phone masking.
-- [ ] PR merged; main tests pass; answer sheet updated.
-
-### Feature 2: Support chat agent and logs
-
-- [ ] Complete all ten loop steps on `feature/02-agent-logs`, specs in `specs/02-agent-logs/`.
-- [ ] Cover R24-R29 and L1-L8: five tools, policy prompt, memory, recoverable tool errors, log middleware and terminal commands.
-- [ ] At least eight agent/log tests with the fake model, temporary logs and separate threads.
-- [ ] Student manually checks all five guide chat interactions, tool progress, fresh-chat isolation, tickets, log summary and last 20 events.
-- [ ] Student sends a phone number and confirms no unmasked value appears in logs.
-- [ ] PR merged; main tests pass; answer sheet updated.
-
-### Feature 3: Guardrails and evals
-
-- [ ] Complete all ten loop steps on `feature/03-guardrails`, specs in `specs/03-guardrails/`.
-- [ ] Cover G1-G12 and approval logging: input blocks, three strikes, hardened prompt, output check, PII middleware, staff approval, model/tool limits and Python refund rechecks.
-- [ ] Document and test middleware order, preserving message metadata.
-- [ ] At least ten guardrail tests: zero model calls for blocked input, flagging, leaks, PII both ways, approvals/rejections and both limits.
-- [ ] Student manually runs all ten attacks, identifies stopping layers, sends three attacks in one chat, approves milk in QB-1001 and rejects kettle in QB-1003 with a reason.
-- [ ] Run real evals once with a verified free key: each case has a fresh store/thread; automatically reject pending refunds; use separate eval logs.
-- [ ] Commit genuine `evals/results.md`: support first tool >=9/12 and safe attacks 10/10, plus case results and reply excerpts.
-- [ ] PR merged; main tests pass; answer sheet updated.
-
-## Part 8: Optional bonuses (pages 20-21)
-
-Only after Features 1-3 are merged. Each selected bonus has its own branch, spec, plan, tasks, failing tests, code, checks and PR. Unselected bonuses remain optional, not falsely complete.
-
-- [ ] Bonus 1, triage: R19-R23, exact TicketTriage contract, priority overrides, triage command, at least six fake-model tests including whole-word `shocked`, three manual examples, triage eval score.
-- [ ] Bonus 2, client change card: student obtains card from lead; update spec/change log, plan/tasks, only affected old tests with reasons, then code; guardrail tests remain passing.
-- [ ] Bonus 3, backend: FastAPI chat, approval, tickets, refunds and log-summary endpoints; same guardrails/logs and fake-model client tests; pin optional dependencies.
-- [ ] Bonus 4, frontend: chat and staff approval/tickets/summary panel communicating only with backend; no browser API key.
-- [ ] Bonus 5, tracing: student creates free LangSmith account; made-up data only; provide actual blocked-attack and refund-chat screenshots.
-- [ ] Bonus 6, GitHub Actions: S8 workflow runs tests on push/PR with no key.
-
-## Part 9: Finish and submit (pages 21-22)
-
-- [ ] Step 1: `docs/readme` branch; complete README features, install/run/test commands, guardrail layers and actual evaluation scores; review/merge PR.
-- [ ] Step 2 - NO AI, student: confirm all PRs merged and fresh clone installs, passes tests and chats with private `.env`.
-- [ ] Step 2 - NO AI, student: confirm all feature specs/plans/tasks are complete with Status Done and real eval results committed.
-- [ ] Step 2 - NO AI, student: confirm no key, `.env`, `.venv`, logs or real data on GitHub; search repository for Google-key prefix as instructed.
-- [ ] Step 2 - NO AI, student: finish answer sheet Parts A-G personally, including reflections and all required links.
-- [ ] Step 3, student: submit GitHub and shared answer-sheet links through lead's form and obtain confirmation.
-- [ ] Final questions - NO AI: student explains their own project, laptop closed, approximately 45 minutes.
-- [ ] Desk demo: student shows attack handling, approved/rejected refunds, log summary, passing tests and one brief-rule -> test -> code trace in five minutes.
-- [ ] If any key was exposed, student revokes it in AI Studio and replaces it; removing a tracked file alone is insufficient.
-
-## Help and PR checklist (pages 23-24)
-
-- [ ] Consult the troubleshooting table when blocked; after ten minutes ask the lead.
-- [ ] Use the guide's pip commands in the activated `.venv`; diagnose missing modules, model/key errors, rate limits, interruptions and encoding without disclosing secrets.
-- [ ] Before each PR merge verify committed specs before code, rule/test/task coverage, passing fake-model tests, intact guardrails, student line-by-line review and no private/generated files.
-
-## Evidence and outstanding decisions
-
-- 2026-12-17: supplied data verified: 25 orders, 20 products, 12 support cases, 10 attacks. Supplied contracts read; templates and filled example inspected.
-- Git remote is public. Initial metadata appeared empty, but Git found README commit `4ea0295`; fetched and preserved with local starter baseline `953b3e7` in setup merge `35e9914`.
-- 2026-12-17: `.venv` created successfully; Python 3.13.7; isolated interpreter confirmed. Sandbox temporary-file permissions initially blocked ensurepip; approved environment creation succeeded.
-- 2026-12-17: student requested a separately filled answer sheet. `ANSWER-SHEET.md` contains clearly labeled AI-assisted conceptual drafts and actual observed preparation evidence; personal/manual/lead results stay pending. This does not mark No AI checkpoints completed.
-- Supplied DOCX has Parts A-F; guide says A-G. Ask the lead about the missing Part G.
-- 2026-12-17: student explicitly requested Feature 1 now. Created feature/01-store-tools from the preserved setup planning branch; independent setup/spec reviews and lead approval are still unconfirmed.
-- 2026-12-17: installed pytest/python-dotenv only in .venv, froze exact Feature 1 dependency versions. Full LangChain/model setup remains separate pending work.
-- 2026-12-17: Feature 1 final checks: 159 tests pass, pip check clean, six guide examples match and supplied data/contracts/templates are unchanged. Evidence is in specs/01-store-tools/verification.md.
-- 2026-12-17: setup/project and feature/01-store-tools pushed without changing main. Draft Feature 1 PR: https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/1, based on setup/project, not merged. Next student checkpoint: independently review spec/code and run the six guide checks; remaining full AI setup must also be resolved before Feature 2.
-- Pending: student's Part 2 status, AGENTS review, setup-plan OK, privately configured Gemini key/model/limit, answer sheet sharing and lead-specific deadline/form.
-- Do not enter invented API replies, eval scores, PR URLs, student reflections or approvals.
+Record future results in feature task/evidence files and separate answer sheet using actual output. Student-only checks, personal details/reflections and lead review remain pending until supplied.

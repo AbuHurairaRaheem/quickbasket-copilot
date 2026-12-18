@@ -3,6 +3,7 @@
 - Feature: 01 Store tools and privacy
 - Status: Draft
 - Implementation authorized by the student on 2026-12-17; independent student spec review remains pending. Done requires review and merge.
+- Replanning 2026-12-18: this required-app planning PR contains documents only. Existing code/tests remain on feature/01-store-tools and are audited against this set after remaining setup; delegated agent PR review does not claim the student's independent check.
 
 ## 1. Goal
 
@@ -25,14 +26,14 @@ QuickBasket staff need trustworthy order and product facts and consistent refund
 - R6: Search name fragments and SKUs without case sensitivity, returning at most five matches; an empty search returns none.
 - R7: Refund only delivered orders.
 - R8: Refund only an item present in the order, matching SKUs without case sensitivity.
-- R9: Normalize case and spaces/dashes for the six permitted reasons; refuse unknown reasons.
+- R9: Normalize case and spaces/dashes for damaged, wrong_item, missing, expired, not_working and changed_mind; refuse unknown reasons.
 - R10: Enforce the client's category/reason table exactly.
 - R11: Count delivery as day zero; fresh items allow days 0-1 and other categories days 0-7.
 - R12: Refund the item's ordered quantity times its order-line price, never the delivery fee.
 - R13: Refund each ordered item line at most once.
 - R14: Recheck eligibility when issuing, number successful refunds consecutively, and leave records/numbering unchanged on refusal.
 - R15: Accept a nonblank ticket summary of 1-200 characters, allowed category/priority and an optional existing order.
-- R16: Accept only the six listed categories and four listed priorities.
+- R16: Categories are order_status, refund, delivery_problem, product_question, complaint and other; priorities are low, normal, high and urgent.
 - R17: Number successful tickets consecutively from T-0001.
 - R18: A new store starts with independent empty ticket and refund records.
 
@@ -106,3 +107,4 @@ QuickBasket staff need trustworthy order and product facts and consistent refund
 ## 8. Change log
 
 - v1 (2026-12-17): R1-R18 draft from supplied client rules and actual orders. Implementation authorized by the user's instruction to start Feature 1; student review remains pending.
+- v2 (2026-12-18): include in required-only whole-app planning; preserve earlier implementation/history separately, restore setup-first integration order and delegated review/merge authority. No new business rules.
