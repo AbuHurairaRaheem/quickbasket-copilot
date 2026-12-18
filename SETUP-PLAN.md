@@ -3,7 +3,7 @@
 - Spec: TECH-REQUIREMENTS.md sections 1-3, S1-S7; exact contracts in section 4.
 - Guide: Part 5. Setup has no feature spec folder; the supplied technical requirements serve as its spec.
 - Choice: Python 3.13, pip, repository-local `.venv`, exact frozen requirements.txt.
-- Status: planning prepared for delegated agent review, not completed implementation/student checks.
+- Status: implementation authorized by the user's next instruction after planning PR #2 merged; independent student checks remain pending.
 
 ## 1. Required outcomes and acceptance criteria
 
@@ -59,7 +59,7 @@ The fake is a minimal custom BaseChatModel checked against installed APIs. It su
 
 Each implementation task is at most 30 minutes. Audit and reuse existing correct work; do not rewrite history to manufacture tests-first evidence.
 
-- [ ] SET-01 (S1-S7): Audit preserved setup/date work. Done when completed and missing criteria are recorded before edits.
+- [x] SET-01 (S1-S7): Audited preserved setup/date work: existing store_today/date tests are reusable; get_model, required LangChain dependencies, scripted fake, agent/tool-loop test and real module check are missing. No real key is configured. Existing Feature 1 source/history remains separate; no fabricated setup completion.
 - [ ] SET-02 (S1-S3): Verify Python/.venv, install required packages and freeze. Done when isolated paths, exact required versions and pip check pass; ask if contract cannot be satisfied.
 - [ ] SET-03 (S2-S7): Write missing acceptance tests first. Done when genuine red tests are committed before new config/fake implementation.
 - [ ] SET-04 (S6): Implement fake and package markers. Done when agent/tool, history, isolation and exhaustion tests pass; commit.
