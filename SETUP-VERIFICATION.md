@@ -20,3 +20,7 @@ Required dependencies were already installed. Missing fake/config implementation
 ## Student-reported checks
 
 During setup work, the student reported that the three No AI checks were completed successfully and configured a key privately in ignored .env. No key was printed or copied to source. The report arrived before this new configuration command was implemented, so it is retained as a user report, not fabricated execution evidence for this new revision. Automated and real-command results below will identify what actually ran after implementation.
+
+## Scripted fake implementation
+
+Four S6 tests pass with the real create_agent runtime, offline: a fictional tool actually executes and its ToolMessage reaches the next fake invocation; instances remain separate; exhausted scripts fail explicitly; received histories are copied. Initial mixed AIMessage/string field validation raised an AttributeError; normalization to owned AI messages before validation fixed it without weakening tests.
