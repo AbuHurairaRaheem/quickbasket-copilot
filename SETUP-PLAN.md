@@ -60,8 +60,8 @@ The fake is a minimal custom BaseChatModel checked against installed APIs. It su
 Each implementation task is at most 30 minutes. Audit and reuse existing correct work; do not rewrite history to manufacture tests-first evidence.
 
 - [x] SET-01 (S1-S7): Audited preserved setup/date work: existing store_today/date tests are reusable; get_model, required LangChain dependencies, scripted fake, agent/tool-loop test and real module check are missing. No real key is configured. Existing Feature 1 source/history remains separate; no fabricated setup completion.
-- [ ] SET-02 (S1-S3): Verify Python/.venv, install required packages and freeze. Done when isolated paths, exact required versions and pip check pass; ask if contract cannot be satisfied.
-- [ ] SET-03 (S2-S7): Write missing acceptance tests first. Done when genuine red tests are committed before new config/fake implementation.
+- [x] SET-02 (S1-S3): Python 3.13.7 and isolated .venv verified; installed langchain 1.7.0, langgraph 1.3.4, langchain-google-genai 4.6.0, python-dotenv 1.2.4 and pytest 9.2.0; all resolved dependencies frozen; pip check passes.
+- [x] SET-03 (S2-S7): New setup tests run before implementation: collection fails with ModuleNotFoundError for tests.fakes. Red tests committed before adding model/fake code; private .env disabled and test credentials fictional.
 - [ ] SET-04 (S6): Implement fake and package markers. Done when agent/tool, history, isolation and exhaustion tests pass; commit.
 - [ ] SET-05 (S3-S5): Implement validated model factory, limiter/retries and module check, preserving store_today contract. Done when offline config tests pass with no temperature or secrets; commit.
 - [ ] SET-06 (S1-S7): Run full setup tests, verify fixtures unchanged and review staged paths. Done when actual results and contract alignment are recorded.
