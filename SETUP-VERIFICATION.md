@@ -24,3 +24,32 @@ During setup work, the student reported that the three No AI checks were complet
 ## Scripted fake implementation
 
 Four S6 tests pass with the real create_agent runtime, offline: a fictional tool actually executes and its ToolMessage reaches the next fake invocation; instances remain separate; exhausted scripts fail explicitly; received histories are copied. Initial mixed AIMessage/string field validation raised an AttributeError; normalization to owned AI messages before validation fixed it without weakening tests.
+
+## Final automated and real-command checks
+
+```
+.\.venv\Scripts\python.exe -m pytest -q
+37 passed in 6.31s
+
+.\.venv\Scripts\python.exe -m pip check
+No broken requirements found.
+```
+
+All unit tests disable private dotenv loading, remove real model-key variables and block socket connections. Test configuration uses patched model factories or the scripted fake; no unit test calls a real AI. One subprocess test verifies the actual config module exits 1 with a clear GOOGLE_API_KEY error and no traceback when the key is empty. Separate mocked tests verify one invocation on success and generic secret-safe handling of provider/factory errors.
+
+One separately authorized real command ran after implementation with the student's privately configured settings, outside pytest:
+
+```
+MODEL=google_genai:gemini-3.1-flash-lite
+REQUESTS_PER_MINUTE=6
+python -m copilot.config
+The QuickBasket model connection is working successfully.
+exit code: 0
+stderr: empty
+```
+
+No actual API-key value is included in this file. Process output was captured and scrubbed of configured key values before display; the local capture is inside ignored .venv. The app's error handling itself also avoids exposing raw provider exception text. This successful request verifies the configured model connection, not a quota guarantee or the student's independent work.
+
+Source review confirms configuration constructs models only in copilot/config.py, takes MODEL from the environment, supplies retries and a requests/minute limiter with bucket 1, never overrides temperature and preserves the earlier store_today contract. Fake state is instance-owned and script exhaustion never falls back to a real model. All supplied data/policies/evals/requirements/templates remain unchanged from the starter snapshot.
+
+The student's earlier self-report is retained above; independent final-revision checks are not invented. Software review/merge under delegated authority is separate from assessment sign-off. Feature 1 code and its PR remain preserved and unmerged pending the next audit/integration stage.

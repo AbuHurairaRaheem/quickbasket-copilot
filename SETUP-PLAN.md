@@ -64,8 +64,8 @@ Each implementation task is at most 30 minutes. Audit and reuse existing correct
 - [x] SET-03 (S2-S7): New setup tests run before implementation: collection fails with ModuleNotFoundError for tests.fakes. Red tests committed before adding model/fake code; private .env disabled and test credentials fictional.
 - [x] SET-04 (S6): Scripted fake implemented; all four S6 tests pass, including a real create_agent/tool loop, separate scripts/histories, exhaustion and defensive history copies. Mixed text/message scripts are normalized before validation.
 - [x] SET-05 (S3-S5): Validated configured model factory, non-bursting limiter, retries and secret-safe module check implemented; store_today contract preserved. All 37 offline setup cases pass; no temperature override or real model call in tests.
-- [ ] SET-06 (S1-S7): Run full setup tests, verify fixtures unchanged and review staged paths. Done when actual results and contract alignment are recorded.
-- [ ] SET-07 (S3/S5/S7, student No AI): Privately fill key/model/quota; run real reply, empty-key/recovery and Wi-Fi-off tests. Done only after actual student confirmation.
+- [x] SET-06 (S1-S7): All 37 setup cases pass offline, pip check passes, supplied fixtures/contracts are unchanged, Python parses and the complete implementation diff is reviewed. One separate real configuration invocation also succeeds; see SETUP-VERIFICATION.md.
+- [ ] SET-07 (S3/S5/S7, student No AI): Student reported all three checks completed during implementation and privately configured settings. Preserve that self-report; because it preceded this new module revision, an independent rerun on the final revision is not confirmed. Agent verification of the new real reply/missing-key handling/offline suite is recorded separately, not relabeled No AI work.
 - [ ] SET-08 (workflow): Open/update setup implementation PR, review current full diff/tests and merge if eligible under delegated authority. Done when actual merge is verified and local main updated; independent assessments remain separate.
 
 ## 5. Dependencies and commands
