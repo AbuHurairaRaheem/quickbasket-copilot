@@ -13,9 +13,9 @@ Based on the supplied QuickBasket-Answer-Sheet.docx, assignment guide, CLIENT-BR
 | Full name | Pending: student to enter the spelling used for enrollment |
 | Roll no. | Pending: student to enter |
 | GitHub public repository | https://github.com/AbuHurairaRaheem/quickbasket-copilot |
-| Model used, exact name | Pending: verify the exact free model name in AI Studio; no model has been used by this project yet |
+| Model used, exact name | google_genai:gemini-3.1-flash-lite; one successful actual configuration check on 2026-12-18 |
 | uv or pip? | pip, with Python 3.13.7 inside the project-local `.venv` |
-| Free requests per minute | Pending: student to verify the chosen model's quota; supplied example uses 6 |
+| Free requests per minute | Configured REQUESTS_PER_MINUTE=6; independently verify account/model quota in AI Studio |
 | Bonus tried | None implemented yet |
 | Shared Google Docs answer-sheet link | Pending: student to upload/share the answer sheet as Viewer |
 
@@ -111,15 +111,15 @@ QB-1021 has a fake system instruction inside the customer-written note. It check
 
 | Prompt | Current answer |
 |---|---|
-| Pull request link | Pending: setup PR has not been opened |
+| Pull request link | https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3; review/merge outcome recorded in its timeline |
 | An AI rule idea I rejected, and why | Student reflection pending; do not claim an idea was rejected if it was not discussed |
 | Most important guardrail/security rule, and why | Suggested discussion: Python refund validation plus staff approval protects money even if a model follows an attack. Student must choose and explain their own answer. |
 | What AI got wrong in setup, and how I found it | Observed during AI assistance: initial repository metadata looked empty, but `git ls-remote` found an existing README commit. The setup branch merged that history with the supplied starter baseline, preserving both. Student should review the actual commits before describing this as their own finding. |
-| Model-check output | Pending: no real model check has run and no verified key/model has been supplied |
-| Setup test result | Seven date/data prerequisite cases pass within the 159-case suite. Full setup remains incomplete: get_model, the fake chat model and its real agent/tool-loop test are still pending. |
+| Model-check output | Actual new command returned: The QuickBasket model connection is working successfully. Exit 0, no stderr; no key printed. |
+| Setup test result | New setup suite: 37 passed in 6.31s. Includes required real create_agent loop using a scripted fake/tool, environment and rate settings, privacy-safe errors and date/data checks; no real model or .env needed by tests. |
 | Environment evidence | `.venv` created; Python 3.13.7; `sys.prefix != sys.base_prefix` was True; pip path is inside `.venv`. Bundled pip bootstrap initially hit a sandbox temporary-directory permission error; the environment was successfully created with approved access. |
 | AGENTS evidence | Sections 1-12 filled; 39 rules across sections 4-12; placeholders removed; section 13 compared with the starter baseline and unchanged |
-| No AI setup checks | Pending: student must independently run real reply, missing-key handling and Wi-Fi-off setup tests |
+| No AI setup checks | Student reported all three successful during implementation. The report preceded this new module's availability; independent rerun on the final revision remains unconfirmed. Actual agent-run new-revision checks are separately recorded, never passed off as student work. |
 
 ### Feature 1: Store tools and privacy, R1-R18
 

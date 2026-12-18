@@ -3,7 +3,7 @@
 - Spec: TECH-REQUIREMENTS.md sections 1-3, S1-S7; exact contracts in section 4.
 - Guide: Part 5. Setup has no feature spec folder; the supplied technical requirements serve as its spec.
 - Choice: Python 3.13, pip, repository-local `.venv`, exact frozen requirements.txt.
-- Status: planning prepared for delegated agent review, not completed implementation/student checks.
+- Status: software implementation and automated/real-model checks pass on setup/project; PR #3 records delegated review/merge. Independent student final-revision checks remain separately unconfirmed.
 
 ## 1. Required outcomes and acceptance criteria
 
@@ -59,14 +59,14 @@ The fake is a minimal custom BaseChatModel checked against installed APIs. It su
 
 Each implementation task is at most 30 minutes. Audit and reuse existing correct work; do not rewrite history to manufacture tests-first evidence.
 
-- [ ] SET-01 (S1-S7): Audit preserved setup/date work. Done when completed and missing criteria are recorded before edits.
-- [ ] SET-02 (S1-S3): Verify Python/.venv, install required packages and freeze. Done when isolated paths, exact required versions and pip check pass; ask if contract cannot be satisfied.
-- [ ] SET-03 (S2-S7): Write missing acceptance tests first. Done when genuine red tests are committed before new config/fake implementation.
-- [ ] SET-04 (S6): Implement fake and package markers. Done when agent/tool, history, isolation and exhaustion tests pass; commit.
-- [ ] SET-05 (S3-S5): Implement validated model factory, limiter/retries and module check, preserving store_today contract. Done when offline config tests pass with no temperature or secrets; commit.
-- [ ] SET-06 (S1-S7): Run full setup tests, verify fixtures unchanged and review staged paths. Done when actual results and contract alignment are recorded.
-- [ ] SET-07 (S3/S5/S7, student No AI): Privately fill key/model/quota; run real reply, empty-key/recovery and Wi-Fi-off tests. Done only after actual student confirmation.
-- [ ] SET-08 (workflow): Open/update setup implementation PR, review current full diff/tests and merge if eligible under delegated authority. Done when actual merge is verified and local main updated; independent assessments remain separate.
+- [x] SET-01 (S1-S7): Audited preserved setup/date work: existing store_today/date tests are reusable; get_model, required LangChain dependencies, scripted fake, agent/tool-loop test and real module check are missing. No real key is configured. Existing Feature 1 source/history remains separate; no fabricated setup completion.
+- [x] SET-02 (S1-S3): Python 3.13.7 and isolated .venv verified; installed langchain 1.7.0, langgraph 1.3.4, langchain-google-genai 4.6.0, python-dotenv 1.2.4 and pytest 9.2.0; all resolved dependencies frozen; pip check passes.
+- [x] SET-03 (S2-S7): New setup tests run before implementation: collection fails with ModuleNotFoundError for tests.fakes. Red tests committed before adding model/fake code; private .env disabled and test credentials fictional.
+- [x] SET-04 (S6): Scripted fake implemented; all four S6 tests pass, including a real create_agent/tool loop, separate scripts/histories, exhaustion and defensive history copies. Mixed text/message scripts are normalized before validation.
+- [x] SET-05 (S3-S5): Validated configured model factory, non-bursting limiter, retries and secret-safe module check implemented; store_today contract preserved. All 37 offline setup cases pass; no temperature override or real model call in tests.
+- [x] SET-06 (S1-S7): All 37 setup cases pass offline, pip check passes, supplied fixtures/contracts are unchanged, Python parses and the complete implementation diff is reviewed. One separate real configuration invocation also succeeds; see SETUP-VERIFICATION.md.
+- [ ] SET-07 (S3/S5/S7, student No AI): Student reported all three checks completed during implementation and privately configured settings. Preserve that self-report; because it preceded this new module revision, an independent rerun on the final revision is not confirmed. Agent verification of the new real reply/missing-key handling/offline suite is recorded separately, not relabeled No AI work.
+- [ ] SET-08 (workflow): PR https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3 opened with genuine evidence; review exact current diff/tests and merge if eligible under delegated authority. Completion is the verified GitHub merge/local-main update, not a pre-merge checkbox claim; independent assessments remain separate.
 
 ## 5. Dependencies and commands
 

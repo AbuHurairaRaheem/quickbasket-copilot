@@ -22,7 +22,7 @@ No root spec.md/plan.md/tasks.md is added. All three required feature sets are p
 
 - docs/required-app-plan contains supplied kit/planning only and targets main. It does not import existing application/test implementation.
 - Existing Feature 1 code, tests-first history, 159 passing cases (verified 2026-12-18) and draft PR #1 are preserved on feature/01-store-tools. They are not merged by the planning PR.
-- setup/project contains workspace preparation, not full get_model/fake-agent setup. Setup remains incomplete.
+- setup/project now implements required configuration and the recording fake after merged planning, with 37 passing offline setup cases and one successful real model check on 2026-12-18. Setup PR #3: https://github.com/AbuHurairaRaheem/quickbasket-copilot/pull/3. Its software review/merge is separate from the student's final-revision independent checks; see SETUP-VERIFICATION.md and actual GitHub timeline.
 - This planning precedes future work, not the old Feature 1 code retroactively. Audit that branch after remaining setup before integrating it.
 - Documentation merge completes planning only. Feature statuses remain separate from implementation/merge and student-only assessments. Delegated agent review is never labeled independent student review.
 
@@ -61,14 +61,14 @@ Store today is 2026-12-21, independent of computer date. Money rules stay plain 
 | 2, No AI | Eight understanding answers alone, 20 minutes; lead check >=7 or recap | Unconfirmed; AI-assisted draft is not completion |
 | 3.1 | Python 3.12/3.13, pip, .venv; choice in sheet A | Existing environment; remaining setup pending |
 | 3.2 | Locate requirements, data, evals and templates | Supplied kit preserved |
-| 3.3 | Student obtains free Gemini key, exact model/quota and AI Studio test | Unconfirmed; no key in chat |
+| 3.3 | Student obtains free Gemini key, exact model/quota and AI Studio test | Key privately configured; configured gemini-3.1-flash-lite connection succeeds; independent AI Studio/quota evidence not invented |
 | 3.4 | Public quickbasket-copilot and preserved starter/Git history | Repository/branches exist |
 | 3.5 | AI responds; upload original DOCX to Google Docs, fill A, share Viewer | AI responds; shared answer-sheet link pending |
 | 4 | Student reads brief twice/tech once; marks limits; inspects QB-1018/QB-1021; writes five risky rules/three attacks in C | AI source/data reading done; student unconfirmed |
 | 5.1 | Root AGENTS filled, >=15 rules across 4-12, no feature rules, fixed section 13 | Prepared for review |
-| 5.2 | Branch/rules/setup plan; all required config/fake/package files and correct setup tests; ignored secrets | SETUP-PLAN remaining tasks |
-| 5.3, No AI | Real reply; empty key gives clear error then restored; Wi-Fi-off setup tests | Student evidence pending |
-| 5.4 | Actual setup test output, full PR review/merge, updated main and sheet D | Pending implementation |
+| 5.2 | Branch/rules/setup plan; all required config/fake/package files and correct setup tests; ignored secrets | Implemented on setup/project; 37 setup cases pass; exact dependency freeze and ignored settings verified |
+| 5.3, No AI | Real reply; empty key gives clear error then restored; Wi-Fi-off setup tests | Student reported completion before final module existed; independent final-revision rerun unconfirmed. Agent actual reply/offline/missing-key results recorded separately |
+| 5.4 | Actual setup test output, full PR review/merge, updated main and sheet D | Software validation complete; PR review/merge timeline records actual outcome |
 | 6 | All ten feature-loop steps, templates, criterion mapping, tests first, task commits | Three feature task sets |
 | 7, F1 | Six manual calls: QB-1001, QB-1018, day7 kettle, day8 household, day2 fresh, mask phone | Old AI demos on preserved branch; student checks unconfirmed |
 | 7, F2 | Five-message chat: QB-1005, follow-up, LED bulbs, new/reset, rider complaint; logs/last20 and no phone leak | Planned |
